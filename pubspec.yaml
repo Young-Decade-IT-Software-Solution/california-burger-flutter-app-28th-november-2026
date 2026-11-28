@@ -1,0 +1,32 @@
+name: california_burger
+description: "The California Burger - Official Saudi Arabia Customer Mobile Application"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.3
+  provider: ^6.1.2
+  google_fonts: ^6.2.1
+  url_launcher: ^6.3.1
+  http: ^1.2.2
+  shared_preferences: ^2.3.3
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
