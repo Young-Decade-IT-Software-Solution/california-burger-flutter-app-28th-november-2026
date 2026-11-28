@@ -16,7 +16,7 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
   final TextEditingController _addressController = TextEditingController(
     text: 'King Fahd Rd, Al Olaya, Riyadh, Saudi Arabia',
   );
-  String _selectedPaymentMethod = 'mada';
+  String _selectedPaymentMethod = 'cash_on_delivery';
 
   @override
   void dispose() {
@@ -221,7 +221,7 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
 
             const SizedBox(height: 16),
 
-            // Payment Methods
+            // Payment Method (Direct delivery fulfillment - no payment gateway)
             Card(
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
               child: Padding(
@@ -230,14 +230,15 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      loc.isArabic ? 'طريقة الدفع في السعودية' : 'Saudi Payment Method',
+                      loc.isArabic ? 'طريقة الدفع عند التوصيل' : 'Delivery Payment Method',
                       style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
                     ),
                     const SizedBox(height: 8),
-                    _buildPaymentOption('mada', 'mada (مدى)', '💳'),
-                    _buildPaymentOption('apple_pay', 'Apple Pay', '🍏'),
-                    _buildPaymentOption('visa', 'Visa / Mastercard', '💳'),
-                    _buildPaymentOption('cash_on_delivery', loc.isArabic ? 'الدفع عند الاستلام' : 'Cash on Delivery', '💵'),
+                    _buildPaymentOption(
+                      'cash_on_delivery',
+                      loc.isArabic ? 'الدفع عند الاستلام (نقداً أو بالبطاقة عند الباب)' : 'Pay on Delivery (Cash or Card upon receipt)',
+                      '💵',
+                    ),
                   ],
                 ),
               ),
@@ -372,7 +373,7 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
                 style: const TextStyle(color: AppColors.primaryRed, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 16),
-              // ZATCA Compliance notice
+              // Order Fulfillment Notice
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
@@ -381,18 +382,18 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
                 ),
                 child: Column(
                   children: [
-                    const Icon(Icons.qr_code, size: 48, color: AppColors.charcoal),
+                    const Icon(Icons.delivery_dining, size: 48, color: AppColors.primaryRed),
                     const SizedBox(height: 6),
                     Text(
-                      loc.translate('zatca_invoice'),
+                      loc.isArabic ? 'طلبك قيد التحضير والتوصيل' : 'Your order is being prepared',
                       textAlign: TextAlign.center,
-                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      loc.translate('zatca_scan_qr'),
+                      loc.isArabic ? 'الوقت المتوقع للتوصيل: ٣٠ - ٤٥ دقيقة' : 'Estimated delivery time: 30 - 45 mins',
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.grey.shade600, fontSize: 10),
+                      style: TextStyle(color: Colors.grey.shade600, fontSize: 11),
                     ),
                   ],
                 ),
