@@ -16,7 +16,6 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
   final TextEditingController _addressController = TextEditingController(
     text: 'King Fahd Rd, Al Olaya, Riyadh, Saudi Arabia',
   );
-  String _selectedPaymentMethod = 'cash_on_delivery';
 
   @override
   void dispose() {
@@ -221,32 +220,7 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
 
             const SizedBox(height: 16),
 
-            // Payment Method (Direct delivery fulfillment - no payment gateway)
-            Card(
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-              child: Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      loc.isArabic ? 'طريقة الدفع عند التوصيل' : 'Delivery Payment Method',
-                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
-                    ),
-                    const SizedBox(height: 8),
-                    _buildPaymentOption(
-                      'cash_on_delivery',
-                      loc.isArabic ? 'الدفع عند الاستلام (نقداً أو بالبطاقة عند الباب)' : 'Pay on Delivery (Cash or Card upon receipt)',
-                      '💵',
-                    ),
-                  ],
-                ),
-              ),
-            ),
-
-            const SizedBox(height: 16),
-
-            // Bill & VAT Breakdown (ZATCA compliant)
+            // Order Summary
             Card(
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
               child: Padding(
@@ -261,7 +235,6 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
                         color: AppColors.successGreen,
                       ),
                     _buildBillRow(loc.translate('delivery_fee'), '${state.cartDeliveryFee.toStringAsFixed(2)} ${loc.translate('sar')}'),
-                    _buildBillRow(loc.translate('vat_15'), '${state.cartVatAmount.toStringAsFixed(2)} ${loc.translate('sar')}'),
                     const Divider(height: 20),
                     _buildBillRow(
                       loc.translate('total'),
@@ -285,7 +258,6 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
                 onPressed: () {
                   state.checkoutOrder(
                     address: _addressController.text.trim(),
-                    paymentMethod: _selectedPaymentMethod,
                   );
                   _showOrderSuccessDialog(context, state, loc);
                 },
@@ -296,35 +268,6 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
               ),
             ),
             const SizedBox(height: 20),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildPaymentOption(String key, String label, String icon) {
-    final isSelected = _selectedPaymentMethod == key;
-    return InkWell(
-      onTap: () => setState(() => _selectedPaymentMethod = key),
-      child: Container(
-        decoration: BoxDecoration(
-          color: isSelected ? AppColors.primaryRed.withOpacity(0.05) : Colors.transparent,
-          borderRadius: BorderRadius.circular(10),
-        ),
-        padding: const EdgeInsets.symmetric(vertical: 6.0, horizontal: 8.0),
-        child: Row(
-          children: [
-            Text(icon, style: const TextStyle(fontSize: 20)),
-            const SizedBox(width: 10),
-            Expanded(child: Text(label, style: TextStyle(fontWeight: isSelected ? FontWeight.bold : FontWeight.w500))),
-            Radio<String>(
-              value: key,
-              groupValue: _selectedPaymentMethod,
-              activeColor: AppColors.primaryRed,
-              onChanged: (val) {
-                if (val != null) setState(() => _selectedPaymentMethod = val);
-              },
-            ),
           ],
         ),
       ),

@@ -202,7 +202,7 @@ void main() {
       expect(find.byIcon(Icons.rate_review), findsNWidgets(2));
     });
 
-    testWidgets('6. Online Delivery Ordering: Cart management & 15% VAT calculation', (WidgetTester tester) async {
+    testWidgets('6. Online Delivery Ordering: Cart management & delivery order calculation', (WidgetTester tester) async {
       final product = appState.products.first;
       appState.addToCart(product, quantity: 2);
 
@@ -211,8 +211,8 @@ void main() {
 
       expect(find.text('The Cali Classic Double Smashed'), findsOneWidget);
       expect(appState.cartSubtotal, 76.0);
-      expect(appState.cartVatAmount, 11.4);
-      expect(appState.cartTotal, 102.4);
+      expect(appState.cartDeliveryFee, 15.0);
+      expect(appState.cartTotal, 91.0);
 
       // Drag to view checkout summary
       await tester.drag(find.byType(SingleChildScrollView), const Offset(0, -400));

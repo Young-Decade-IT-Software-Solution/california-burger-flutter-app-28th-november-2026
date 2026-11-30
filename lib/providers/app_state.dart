@@ -155,13 +155,12 @@ class AppState extends ChangeNotifier {
     return sum;
   }
 
-  double get cartVatAmount => cartSubtotal * 0.15; // 15% VAT
   double get cartDeliveryFee => cart.isEmpty ? 0.0 : 15.0; // 15 SAR delivery
   double get pointsDiscount => (pointsToRedeem / 20); // 20 pts = 1 SAR
 
   double get cartTotal {
     if (cart.isEmpty) return 0.0;
-    final total = (cartSubtotal - voucherDiscount - pointsDiscount) + cartVatAmount + cartDeliveryFee;
+    final total = (cartSubtotal - voucherDiscount - pointsDiscount) + cartDeliveryFee;
     return total > 0 ? total : 0.0;
   }
 
@@ -202,16 +201,14 @@ class AppState extends ChangeNotifier {
     }
   }
 
-  void checkoutOrder({required String address, required String paymentMethod}) {
+  void checkoutOrder({required String address}) {
     lastPlacedOrder = {
       'orderNumber': 'TCB-${DateTime.now().millisecondsSinceEpoch.toString().substring(7)}',
       'branchName': selectedBranch?.nameEn ?? 'Al Olaya Branch',
       'itemsCount': cart.fold<int>(0, (sum, i) => sum + i.quantity),
       'subtotal': cartSubtotal,
-      'vatAmount': cartVatAmount,
       'deliveryFee': cartDeliveryFee,
       'total': cartTotal,
-      'paymentMethod': paymentMethod,
       'address': address,
       'status': 'confirmed',
       'createdAt': DateTime.now().toIso8601String(),
