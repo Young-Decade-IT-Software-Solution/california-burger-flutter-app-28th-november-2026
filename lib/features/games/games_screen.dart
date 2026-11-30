@@ -99,11 +99,14 @@ class _GamesScreenState extends State<GamesScreen> {
                     children: [
                       const Text('⭐', style: TextStyle(fontSize: 20)),
                       const SizedBox(width: 8),
-                      Text(
-                        loc.isArabic
-                            ? 'ربحت $earnedPoints نقطة ولاء جديدة!'
-                            : 'You earned $earnedPoints Loyalty Points!',
-                        style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black87),
+                      Flexible(
+                        child: Text(
+                          loc.isArabic
+                              ? 'ربحت $earnedPoints نقطة ولاء جديدة!'
+                              : 'You earned $earnedPoints Loyalty Points!',
+                          style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black87),
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                     ],
                   ),

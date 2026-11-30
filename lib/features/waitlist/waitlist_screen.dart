@@ -267,21 +267,26 @@ class _WaitlistScreenState extends State<WaitlistScreen> {
               style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
             ),
             const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [1, 2, 3, 4, 5, 6].map((count) {
-                final isSel = _partySize == count;
-                return ChoiceChip(
-                  label: Text('$count'),
-                  selected: isSel,
-                  selectedColor: AppColors.primaryRed,
-                  labelStyle: TextStyle(
-                    color: isSel ? Colors.white : AppColors.charcoal,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  onSelected: (_) => setState(() => _partySize = count),
-                );
-              }).toList(),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [1, 2, 3, 4, 5, 6].map((count) {
+                  final isSel = _partySize == count;
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                    child: ChoiceChip(
+                      label: Text('$count'),
+                      selected: isSel,
+                      selectedColor: AppColors.primaryRed,
+                      labelStyle: TextStyle(
+                        color: isSel ? Colors.white : AppColors.charcoal,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      onSelected: (_) => setState(() => _partySize = count),
+                    ),
+                  );
+                }).toList(),
+              ),
             ),
 
             const SizedBox(height: 18),

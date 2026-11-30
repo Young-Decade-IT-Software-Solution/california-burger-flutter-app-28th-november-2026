@@ -57,9 +57,11 @@ class _ComplaintsScreenState extends State<ComplaintsScreen> {
                       children: [
                         const Icon(Icons.support_agent, color: AppColors.primaryRed, size: 28),
                         const SizedBox(width: 10),
-                        Text(
-                          loc.translate('submit_complaint'),
-                          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                        Expanded(
+                          child: Text(
+                            loc.translate('submit_complaint'),
+                            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                          ),
                         ),
                       ],
                     ),
