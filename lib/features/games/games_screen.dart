@@ -89,7 +89,8 @@ class _GamesScreenState extends State<GamesScreen> {
               const SizedBox(height: 12),
               if (earnedPoints > 0) ...[
                 Container(
-                  padding: const EdgeInsets.all(12),
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
                   decoration: BoxDecoration(
                     color: Colors.amber.shade50,
                     borderRadius: BorderRadius.circular(12),
@@ -99,13 +100,13 @@ class _GamesScreenState extends State<GamesScreen> {
                     children: [
                       const Text('⭐', style: TextStyle(fontSize: 20)),
                       const SizedBox(width: 8),
-                      Flexible(
+                      Expanded(
                         child: Text(
                           loc.isArabic
                               ? 'ربحت $earnedPoints نقطة ولاء جديدة!'
                               : 'You earned $earnedPoints Loyalty Points!',
                           style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black87),
-                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
                         ),
                       ),
                     ],
