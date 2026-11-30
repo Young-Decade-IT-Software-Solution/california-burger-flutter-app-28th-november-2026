@@ -14,6 +14,7 @@ import 'package:california_burger/features/merchandise/merchandise_screen.dart';
 import 'package:california_burger/features/complaints/complaints_screen.dart';
 import 'package:california_burger/features/games/games_screen.dart';
 import 'package:california_burger/features/profile/profile_screen.dart';
+import 'package:california_burger/features/splash/splash_screen.dart';
 
 void main() {
   group('The California Burger - Complete 10 Feature Mobile Automation', () {
@@ -263,6 +264,14 @@ void main() {
       final initialPts = appState.currentUser?.loyaltyPoints ?? 0;
       appState.awardGamePoints(20);
       expect(appState.currentUser?.loyaltyPoints, initialPts + 20);
+    });
+
+    testWidgets('11. Branded Splash Screen: Renders official California Burger logo', (WidgetTester tester) async {
+      await tester.pumpWidget(createTestApp(const SplashScreen()));
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(find.byType(Image), findsOneWidget);
+      await tester.pump(const Duration(seconds: 2));
     });
   });
 }
